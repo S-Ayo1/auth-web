@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap");
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  font-family: "Outfit", sans-serif;
+  background: linear-gradient(135deg, #8b9cff, #aab4ff);
+}
+
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.page::before {
+  width: 350px;
+  height: 350px;
+  background: #4f5bff;
+  top: -100px;
+  left: -100px;
+}
+
+.page::after {
+  width: 300px;
+  height: 300px;
+  background: #1a1a2e;
+  bottom: -120px;
+  right: -80px;
+  opacity: 0.6;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 40px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(40, 50, 150, 0.25);
+}
+
+.card h2 {
+  margin: 0 0 24px;
+  font-size: 36px;
+  color: #0b0b1a;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.card input,
+.card select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: inherit;
+  font-size: 15px;
+  color: #1a1a2e;
+  outline: none;
+}
+
+.card input:focus,
+.card select:focus {
+  border-color: #4f5bff;
+}
+
+.card select:disabled,
+.card input:disabled {
+  opacity: 0.6;
+}
+
+.card button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: none;
+  border-radius: 999px;
+  background: #0b0b1a;
+  color: white;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.card button:hover {
+  background: #252540;
+  transform: translateY(-2px);
+}
+
+.message,
+.login-text {
+  text-align: center;
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: #0b0b1a;
+}
+
+.small {
+  max-width: 440px;
+}
+
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding: 28px 20px;
+  }
+}
